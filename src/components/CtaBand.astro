@@ -1,0 +1,18 @@
+---
+import ContactButtons from "./ContactButtons.astro";
+
+interface Props {
+  title?: string;
+  service?: string;
+}
+const { title = "¿Hablamos de lo que necesita su empresa?", service } = Astro.props;
+---
+<section class="section bg-brand-50">
+  <div class="container-page flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+    <div>
+      <h2 class="heading-2">{title}</h2>
+      <p class="mt-2 text-slate-600">Escríbanos o llámenos: le respondemos personalmente.</p>
+    </div>
+    <ContactButtons service={service} />
+  </div>
+</section>

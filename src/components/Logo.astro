@@ -1,0 +1,7 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = "size-10" } = Astro.props;
+---
+<span class:list={["i-brand-logo?bg", className]} aria-hidden="true"></span>

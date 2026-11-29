@@ -1,0 +1,18 @@
+---
+import ContactButtons from "../components/ContactButtons.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Página no encontrada" description="La página que busca no existe.">
+  <section class="section">
+    <div class="container-page max-w-2xl">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="heading-1 mt-2">No encontramos esta página</h1>
+      <p class="mt-5 text-lg text-slate-600">
+        Puede que el enlace haya cambiado. Vuelva al <a href="/" class="font-semibold text-brand-800 underline">inicio</a>,
+        revise nuestros <a href="/servicios/" class="font-semibold text-brand-800 underline">servicios</a> o escríbanos
+        directamente.
+      </p>
+      <ContactButtons class="mt-8" />
+    </div>
+  </section>
+</BaseLayout>

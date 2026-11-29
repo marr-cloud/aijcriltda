@@ -1,43 +1,39 @@
 <!-- markdownlint-disable MD041 -->
 
-<img
-alt="Asesorías Integrales Juan Carlos Rodríguez Iglesias Ltda."
-src="https://raw.githubusercontent.com/meitrix8208/aijcriltda/main/public/favicon.png"
-style="margin-left: auto; margin-right: auto; display: block; width: 100px; height: 100px;"
- />
+<p align="center"><img src="brand/png/logo-128.png" alt="Asesorías Integrales" width="100" height="100"></p>
 
 # Asesorías Integrales Juan Carlos Rodríguez Iglesias Ltda.
 
-## Site
+Sitio web de la firma de asesoría en Seguridad y Salud en el Trabajo.
+En producción: <https://aijcriltda.netlify.app>
 
-[![site - here](https://img.shields.io/badge/site-here-2ea44f?style=for-the-badge&logo=netlify)](https://aijcriltda.netlify.app)
+## Stack
 
-## Setup
+- [Astro](https://astro.build) (sitio estático) + [UnoCSS](https://unocss.dev) (presetWind4, fuentes autoalojadas, iconos Phosphor)
+- [Vitest](https://vitest.dev) para tests de datos y del HTML generado
+- Node 26 + pnpm 12 (ver `.node-version` y `packageManager`)
+- Despliegue en Netlify (`netlify.toml`: build, publish y redirecciones del sitio anterior)
 
-Make sure to install the dependencies:
+## Desarrollo
 
 ```bash
 pnpm install
+pnpm dev        # http://localhost:4321
+pnpm build      # genera dist/
+pnpm preview    # sirve dist/
+pnpm test       # requiere haber ejecutado pnpm build
 ```
 
-## Development Server
+## Contenido
 
-Start the development server on `http://localhost:3000`:
+- Datos de contacto: `src/data/site.ts` (número de WhatsApp, teléfono, correo, LinkedIn)
+- Servicios: `src/data/services.ts` (una página por servicio en `/servicios/<slug>/`)
+- Clientes: `src/data/clients.ts`
 
-```bash
-pnpm run dev
-```
+## Marca
 
-## Production
-
-Build the application for production:
+El logo y sus derivados viven en [`brand/`](brand/README.md). Para regenerar favicons, iconos e imagen para redes:
 
 ```bash
-pnpm run generate
-```
-
-Locally preview production build:
-
-```bash
-pnpm run preview
+pnpm brand
 ```

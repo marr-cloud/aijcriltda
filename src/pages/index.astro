@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import ContactButtons from "../components/ContactButtons.astro";
+import CtaBand from "../components/CtaBand.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import { CLIENTS } from "../data/clients";
+import { SERVICES } from "../data/services";
+import { SITE } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import equipo from "../assets/equipo.jpg";
+import heroEpp from "../assets/hero-epp.webp";
+import sistemas from "../assets/sistemas-gestion.jpg";
+
+const systems = [
+  "Gestión de Calidad SGC — NTC ISO 9001",
+  "Gestión Ambiental SGA — NTC ISO 14001",
+  "Seguridad y Salud en el Trabajo — SG-SST",
+  "Seguridad BASC",
+];
+const featuredClients = CLIENTS.filter((c) =>
+  /Argos|Siemens|Promigas|Colombina|Universidad del Norte|Decameron|Monómeros|Saint-Gobain|Sodexho|Aviatur/.test(c),
+);
+---
+<BaseLayout title="Seguridad y Salud en el Trabajo" description={SITE.description}>
+  <section class="bg-slate-50">
+    <div class="container-page grid items-center gap-10 py-14 md:grid-cols-2 md:py-20">
+      <div>
+        <p class="eyebrow">Seguridad y Salud en el Trabajo</p>
+        <h1 class="heading-1 mt-3">Asesoría integral para que su empresa trabaje sana y segura</h1>
+        <p class="mt-5 text-lg text-slate-600">
+          Somos una firma dedicada a la prestación de servicios de asesoría y consultoría en seguridad y salud en el
+          trabajo, brindando soluciones efectivas para contribuir al logro de los objetivos estratégicos y a la mejora de
+          las condiciones de salud y seguridad al interior de la empresa.
+        </p>
+        <ContactButtons class="mt-8" />
+      </div>
+      <Image
+        src={heroEpp}
+        alt="Manos sosteniendo un casco, una barrera y un cono de seguridad"
+        widths={[400, 800]}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        class="w-full rounded-xl shadow-xl"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <p class="eyebrow">Servicios</p>
+      <h2 class="heading-2 mt-2">Lo que hacemos por su empresa</h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-slate-50">
+    <div class="container-page grid items-center gap-10 md:grid-cols-2">
+      <Image src={sistemas} alt="Engranajes con íconos de calidad y gestión" class="w-full rounded-xl shadow-lg" />
+      <div>
+        <h2 class="heading-2">Implementación e integración de sistemas de gestión</h2>
+        <ul class="mt-6 space-y-3">
+          {systems.map((s) => (
+            <li class="flex gap-3"><span class="i-ph-check-circle mt-0.5 shrink-0 text-xl text-brand-700"></span>{s}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page grid items-center gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="heading-2">Un equipo interdisciplinario</h2>
+        <p class="mt-4 text-slate-600">
+          Contamos con un grupo de profesionales de diversas disciplinas que garantizan el cumplimiento del principio de
+          integralidad e interdisciplinariedad formulados para el óptimo desarrollo de las actividades.
+        </p>
+        <p class="mt-6 text-sm font-semibold text-slate-800">Han confiado en nosotros, entre otras:</p>
+        <p class="mt-2 text-sm text-slate-600">{featuredClients.join(" · ")}</p>
+        <a href="/clientes/" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-800">
+          Ver todos los clientes <span class="i-ph-arrow-right"></span>
+        </a>
+      </div>
+      <Image src={equipo} alt="Equipo de trabajo uniendo las manos sobre una mesa" widths={[540, 1080]} sizes="(min-width: 768px) 50vw, 100vw" class="w-full rounded-xl shadow-lg" />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

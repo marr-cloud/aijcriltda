@@ -1,0 +1,36 @@
+---
+import { SITE, mailUrl, telUrl, whatsappUrl } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const channels = [
+  { icon: "i-ph-whatsapp-logo", title: "WhatsApp", value: SITE.phoneDisplay, note: "La forma más rápida de contactarnos.", href: whatsappUrl(), external: true },
+  { icon: "i-ph-phone", title: "Teléfono", value: SITE.phoneDisplay, note: "Llámenos directamente.", href: telUrl, external: false },
+  { icon: "i-ph-envelope-simple", title: "Correo", value: SITE.email, note: "Para propuestas y documentos.", href: mailUrl, external: false },
+];
+---
+<BaseLayout title="Contacto" description="Escríbanos por WhatsApp o llámenos al 316 248 8507. También puede escribirnos por correo.">
+  <section class="section">
+    <div class="container-page">
+      <p class="eyebrow">Contacto</p>
+      <h1 class="heading-1 mt-2">Hablemos</h1>
+      <p class="mt-5 max-w-2xl text-lg text-slate-600">
+        Cuéntenos qué necesita su empresa y le respondemos personalmente.
+      </p>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {channels.map((c) => (
+          <a
+            href={c.href}
+            target={c.external ? "_blank" : undefined}
+            rel={c.external ? "noopener" : undefined}
+            class="card group flex flex-col items-start transition-shadow hover:(shadow-md border-brand-300)"
+          >
+            <span class:list={[c.icon, "text-4xl text-brand-700"]}></span>
+            <h2 class="heading-3 mt-4">{c.title}</h2>
+            <p class="mt-1 break-all font-semibold text-brand-800">{c.value}</p>
+            <p class="mt-2 text-sm text-slate-600">{c.note}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

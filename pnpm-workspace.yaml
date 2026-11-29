@@ -1,22 +1,4 @@
 allowBuilds:
-  '@parcel/watcher': true
   esbuild: true
   sharp: true
 
-# Forzar versiones parcheadas de dependencias transitivas con alertas de seguridad.
-# Revisar y quitar cuando nuxt/devtools las suban por sí mismos (`pnpm audit`).
-overrides:
-  # GHSA host confusion / SSRF (vía ajv en devtools)
-  fast-uri@3: 3.1.9
-  # nanoid <3.3.18 (vía postcss)
-  nanoid@3: 3.3.20
-  # Forge: firmas RSA/Ed25519, PKCS#7, X.509 (vía listhen, solo dev)
-  node-forge: 1.4.4
-  # source-map-js <1.2.2
-  source-map-js@1: 1.2.4
-  # vite 8.2.0–8.2.3: server.fs bypass (vía vite-node)
-  vite@>=8.2.0 <8.2.4: 8.4.0
-  # serialize-javascript <7.1.3
-  serialize-javascript@7: 7.1.4
-  # GHSA-g3hv-75wg-m249 globparts DoS (vía readdir-glob/archiver)
-  minimatch@>=7 <11.0.1: 11.0.9

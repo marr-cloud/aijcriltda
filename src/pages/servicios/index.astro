@@ -1,0 +1,28 @@
+---
+import CtaBand from "../../components/CtaBand.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+import { SERVICES, SERVICES_CLOSING } from "../../data/services";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Servicios"
+  description="Formación en SST, seguridad e higiene industrial, medicina preventiva, servicios asistenciales, medio ambiente y auditorías."
+>
+  <section class="section">
+    <div class="container-page">
+      <p class="eyebrow">Servicios</p>
+      <h1 class="heading-1 mt-2">A qué nos dedicamos</h1>
+      <p class="mt-5 max-w-3xl text-lg text-slate-600">
+        Teniendo en cuenta las necesidades de las empresas de implementar seguridad e higiene industrial, sistemas
+        integrados de gestión (SGC NTC ISO 9001, SGA NTC ISO 14001, SG-SST y Seguridad BASC) y cumplir con los preceptos
+        legales del sistema de riesgos laborales, Asesorías Integrales presenta sus servicios:
+      </p>
+      <h2 class="sr-only">Nuestros servicios</h2>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map((s) => <ServiceCard service={s} />)}
+      </div>
+      <p class="mt-10 max-w-3xl text-slate-600">{SERVICES_CLOSING}</p>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
