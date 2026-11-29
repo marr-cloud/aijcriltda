@@ -34,16 +34,38 @@ const current = Astro.url.pathname;
       <span class="i-ph-phone"></span>
       <span>Llamar</span>
     </a>
-    <details class="group relative md:hidden">
+    <details class="group relative md:hidden" data-menu>
       <summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 [&::-webkit-details-marker]:hidden" aria-label="Menú">
         <span class="i-ph-list text-2xl group-open:hidden"></span>
         <span class="i-ph-x hidden text-2xl group-open:inline-block"></span>
       </summary>
       <nav aria-label="Móvil" class="absolute right-0 top-12 w-56 rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
         {links.map((l) => (
-          <a href={l.href} class="block rounded-md px-3 py-2 text-slate-700 hover:(bg-brand-50 text-brand-800)">{l.label}</a>
+          <a
+            href={l.href}
+            class="block rounded-md px-3 py-2 text-slate-700 hover:(bg-brand-50 text-brand-800)"
+            aria-current={current.startsWith(l.href) ? "page" : undefined}
+          >
+            {l.label}
+          </a>
         ))}
       </nav>
     </details>
   </div>
 </header>
+
+<script>
+  // Cierra el menú móvil con Escape o al tocar fuera de él.
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  if (menu) {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+  }
+</script>

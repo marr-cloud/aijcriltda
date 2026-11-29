@@ -23,7 +23,8 @@ describe("páginas", () => {
 
   it.each(SERVICES.map((s) => [s.slug, s] as const))("servicio %s: h1 y WhatsApp con su nombre", (slug, s) => {
     const html = unescape(dist(`servicios/${slug}/index.html`));
-    expect(html).toMatch(new RegExp(`<h1[^>]*>\s*${s.name}\s*</h1>`));
+    const name = s.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    expect(html).toMatch(new RegExp(String.raw`<h1[^>]*>\s*${name}\s*</h1>`));
     expect(html).toContain(`href="${whatsappUrl(s.name)}"`);
   });
 
@@ -50,7 +51,12 @@ describe("páginas", () => {
       const html = unescape(dist(relative("dist", f)));
       const text = html.replace(/<[^>]+>/g, " ");
       expect(text).not.toMatch(/OSHAS|Emergías|Mision\b|Vision\b/);
-      expect(html).not.toMatch(/[A-Za-zÁ-ú]316 ?248/);
+      // Las etiquetas de bloque separan; las inline no: así detecta "al</span>316…"
+      // sin confundirlo con "<h2>WhatsApp</h2><p>316…".
+      const joined = html
+        .replace(/<\/?(?:p|div|h[1-6]|li|ul|ol|section|header|footer|nav|main|article|aside|br|summary|details)\b[^>]*>/g, " ")
+        .replace(/<[^>]+>/g, "");
+      expect(joined).not.toMatch(/[A-Za-zÁ-ú]316 ?248/);
     });
 
     it.each(files)("%s: toda imagen tiene alt", (f) => {

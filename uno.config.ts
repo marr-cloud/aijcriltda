@@ -55,7 +55,8 @@ export default defineConfig({
       },
       globe: { light: "#5fb4ff", DEFAULT: "#2463e6", dark: "#0e1f8f" },
       leaf: { DEFAULT: "#a8dc3c" },
-      whatsapp: { DEFAULT: "#25d366", dark: "#128c4b" },
+      // button: verde WhatsApp oscurecido para que el icono blanco tenga contraste ≥ 3:1
+      whatsapp: { DEFAULT: "#25d366", button: "#128c4b", hover: "#0e6e3b" },
     },
   },
   shortcuts: {
