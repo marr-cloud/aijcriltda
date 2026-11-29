@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 136" width="560" height="544">
+  <defs>
+    <radialGradient id="ocean" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#6aa8ee"/>
+      <stop offset="0.55" stop-color="#3366cc"/>
+      <stop offset="1" stop-color="#1a2a85"/>
+    </radialGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2f59a"/>
+      <stop offset="1" stop-color="#86c23a"/>
+    </linearGradient>
+    <linearGradient id="blueArrow" x1="0.3" y1="1" x2="0.6" y2="0">
+      <stop offset="0" stop-color="#2440c8"/>
+      <stop offset="1" stop-color="#b8c6ff"/>
+    </linearGradient>
+    <linearGradient id="greenArrow" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#1f6f24"/>
+      <stop offset="1" stop-color="#bfeaa0"/>
+    </linearGradient>
+    <clipPath id="globe"><circle cx="72" cy="64" r="51"/></clipPath>
+  </defs>
+
+  <!-- flecha azul: detrás del globo abajo, sube por la izquierda -->
+  <path d="M58 117 C24 116 6 92 16 68" fill="none" stroke="url(#blueArrow)" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- globo -->
+  <circle cx="72" cy="64" r="51" fill="url(#ocean)"/>
+  <g clip-path="url(#globe)" fill="url(#land)">
+    <!-- Norteamérica -->
+    <path d="M30 34 C34 26 44 20 54 18 C62 17 70 19 72 22 C68 24 66 28 60 28 C58 32 54 33 52 37 C50 41 46 42 44 47 C41 50 38 48 36 44 C33 41 29 39 30 34 Z"/>
+    <!-- Groenlandia -->
+    <path d="M70 14 C76 12 84 13 86 16 C83 20 77 21 73 20 C71 18 69 16 70 14 Z"/>
+    <!-- Centroamérica -->
+    <path d="M44 48 C47 50 50 54 52 58 C50 59 47 57 45 54 Z"/>
+    <!-- Sudamérica -->
+    <path d="M48 60 C54 57 62 59 66 64 C69 68 67 74 63 79 C60 84 59 90 56 96 C54 101 52 106 50 108 C48 102 47 96 46 90 C45 84 43 78 43 72 C43 66 44 62 48 60 Z"/>
+    <!-- Europa -->
+    <path d="M84 24 C88 20 96 19 102 20 C108 21 114 24 116 28 C112 30 108 32 104 32 C100 35 96 36 92 35 C90 38 86 37 84 34 C82 31 82 27 84 24 Z"/>
+    <!-- África -->
+    <path d="M82 42 C88 38 96 38 104 40 C110 42 116 46 118 52 C120 58 116 64 112 68 C110 74 108 80 104 86 C101 92 98 97 95 99 C93 94 92 88 92 82 C91 76 88 72 86 68 C82 64 79 58 79 52 C79 48 80 44 82 42 Z"/>
+    <!-- brillo -->
+    <ellipse cx="56" cy="42" rx="26" ry="18" fill="#ffffff" opacity=".12"/>
+  </g>
+
+  <!-- punta flecha azul (apunta arriba-derecha) -->
+  <path d="M6 60 L44 40 L32 76 Z" fill="#c4d0ff" stroke="#3352d8" stroke-width="1.4" stroke-linejoin="round"/>
+
+  <!-- flecha verde: sale arriba-derecha, baja por la derecha -->
+  <path d="M96 22 C124 22 138 44 130 66" fill="none" stroke="url(#greenArrow)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M138 64 L100 90 L114 56 Z" fill="#c4eda6" stroke="#2a7a2e" stroke-width="1.4" stroke-linejoin="round"/>
+
+  <!-- integral caligráfica: trazo fino + engrosamiento central + remates -->
+  <path d="M114 18 C112 6 92 2 84 20 C82 26 80 34 79 40 L71 96 C69 110 64 122 52 126 C44 128 38 126 36 120"
+        fill="none" stroke="#167516" stroke-width="7" stroke-linecap="round"/>
+  <path d="M80 34 L70 102" fill="none" stroke="#167516" stroke-width="12" stroke-linecap="round"/>
+  <path d="M114 18 C118 14 116 8 111 9 C107 10 106 16 110 19 Z" fill="#167516"/>
+  <path d="M36 120 C32 124 34 130 39 129 C43 128 44 122 40 119 Z" fill="#167516"/>
+  <!-- brillo de la integral -->
+  <path d="M82 30 L74 92" fill="none" stroke="#4caf50" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+</svg>
