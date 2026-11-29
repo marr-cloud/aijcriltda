@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import ContactButtons from "../../components/ContactButtons.astro";
 import CtaBand from "../../components/CtaBand.astro";
-import { type Service, SERVICES, SERVICES_CLOSING, serviceUrl } from "../../data/services";
+import { type Service, SERVICES, serviceUrl } from "../../data/services";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export const getStaticPaths = (() =>
@@ -28,7 +28,7 @@ const others = SERVICES.filter((s) => s.slug !== service.slug);
             <li class="flex gap-3"><span class="i-ph-check-circle mt-0.5 shrink-0 text-xl text-brand-700"></span>{item}</li>
           ))}
         </ul>
-        <p class="mt-8 text-slate-600">{SERVICES_CLOSING}</p>
+        {service.closing && <p class="mt-8 text-slate-600">{service.closing}</p>}
         <ContactButtons service={service.name} class="mt-8" />
       </article>
       <aside>
@@ -41,5 +41,5 @@ const others = SERVICES.filter((s) => s.slug !== service.slug);
       </aside>
     </div>
   </section>
-  <CtaBand service={service.name} title={`¿Necesita ${service.name.toLowerCase()}?`} />
+  <CtaBand service={service.name} title={`¿Hablamos de ${service.name}?`} />
 </BaseLayout>

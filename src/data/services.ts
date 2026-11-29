@@ -7,6 +7,8 @@ export interface Service {
   intro: string;
   /** Principales servicios. */
   items: string[];
+  /** Párrafo final, solo donde el sitio anterior lo tenía. */
+  closing?: string;
 }
 
 /** Párrafo de cierre común a varios servicios en el sitio anterior. */
@@ -32,6 +34,7 @@ export const SERVICES: Service[] = [
       "Prevención de riesgos.",
       "Programas de inducción, entrenamiento al cargo y reentrenamiento.",
     ],
+    closing: SERVICES_CLOSING,
   },
   {
     slug: "seguridad-industrial",

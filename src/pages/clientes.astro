@@ -1,11 +1,11 @@
 ---
 import CtaBand from "../components/CtaBand.astro";
-import { CLIENTS } from "../data/clients";
+import { ARL_GROUPS, DIRECT_CLIENTS } from "../data/clients";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 <BaseLayout
   title="Clientes y experiencia"
-  description="Empresas que han confiado en Asesorías Integrales: experiencia en tareas críticas de alto riesgo, brigadas de emergencia y auditorías."
+  description="Empresas que han confiado en Asesorías Integrales y trabajos realizados por petición de las ARL: tareas críticas de alto riesgo, brigadas de emergencia y auditorías."
 >
   <section class="section">
     <div class="container-page">
@@ -18,12 +18,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         energías peligrosas), así como en entrenamiento, conformación de brigadas de emergencia, elaboración del plan de
         emergencias y análisis de vulnerabilidad, y auditorías en TAR y RUC.
       </p>
+
       <h2 class="heading-2 mt-12">Empresas que nos han confiado sus trabajos</h2>
       <ul class="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-        {CLIENTS.map((c) => (
+        {DIRECT_CLIENTS.map((c) => (
           <li class="flex gap-2 text-slate-700"><span class="i-ph-check mt-1 shrink-0 text-brand-700"></span>{c}</li>
         ))}
       </ul>
+
+      <h2 class="heading-2 mt-14">Por petición de las ARL</h2>
+      <p class="mt-3 max-w-3xl text-slate-600">También hemos realizado actividades por petición de las ARL a nivel nacional.</p>
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        {ARL_GROUPS.map((g) => (
+          <div class="card">
+            <h3 class="heading-3">{g.arl}</h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              {g.clients.map((c) => (
+                <li class="flex gap-2 text-slate-700"><span class="i-ph-check mt-0.5 shrink-0 text-brand-700"></span>{c}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
   <CtaBand />

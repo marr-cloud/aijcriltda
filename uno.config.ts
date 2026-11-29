@@ -12,8 +12,9 @@ import {
 export default defineConfig({
   presets: [
     presetWind4({ preflights: { reset: true } }),
-    // Fuentes autoalojadas: se descargan una vez a public/assets/fonts (versionadas en git)
-    // y el CSS apunta a /assets/fonts/… — nunca se pide nada a Google en el navegador.
+    // Fuentes autoalojadas: CSS en src/fonts-cache y woff2 en public/assets/fonts, ambos versionados:
+    // el build funciona sin red y nunca depende de Google. Para actualizar: borrar ambos y construir.
+    // El CSS apunta a /assets/fonts/…; el navegador nunca pide nada a Google.
     presetWebFonts({
       provider: "google",
       fonts: {
@@ -21,7 +22,7 @@ export default defineConfig({
         sans: "Inter:400,500,600,700",
       },
       processors: createLocalFontProcessor({
-        cacheDir: "node_modules/.cache/unocss/fonts",
+        cacheDir: "src/fonts-cache",
         fontAssetsDir: "public/assets/fonts",
         fontServeBaseUrl: "/assets/fonts",
       }),
