@@ -9,8 +9,10 @@ interface Props {
   title: string;
   description: string;
   service?: string;
+  /** Para páginas que no deben aparecer en buscadores (p. ej. la 404). */
+  noindex?: boolean;
 }
-const { title, description, service } = Astro.props;
+const { title, description, service, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const fullTitle = `${title} · ${SITE.name}`;
 const ogImage = new URL("/og-image.png", SITE.url).href;
@@ -22,7 +24,7 @@ const ogImage = new URL("/og-image.png", SITE.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
