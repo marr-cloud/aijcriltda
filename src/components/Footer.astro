@@ -1,12 +1,36 @@
 ---
 import { SITE, mailUrl, telUrl, whatsappUrl } from "../data/site";
+import Logo from "./Logo.astro";
 ---
-<footer>
-  <p>{SITE.legalName}</p>
-  <ul>
-    <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp {SITE.phoneDisplay}</a></li>
-    <li><a href={telUrl}>Teléfono {SITE.phoneDisplay}</a></li>
-    <li><a href={mailUrl}>{SITE.email}</a></li>
-    <li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-  </ul>
+<footer class="mt-auto bg-brand-950 text-brand-100">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-3">
+    <div>
+      <div class="flex items-center gap-3">
+        <span class="rounded-full bg-white p-1"><Logo class="size-10" /></span>
+        <span class="font-serif text-lg font-bold text-white">{SITE.name}</span>
+      </div>
+      <p class="mt-3 text-sm text-brand-200">{SITE.legalName}</p>
+    </div>
+    <div>
+      <h2 class="mb-3 text-sm font-semibold uppercase tracking-widest text-white">Contacto</h2>
+      <ul class="space-y-2 text-sm">
+        <li><a href={whatsappUrl()} target="_blank" rel="noopener" class="hover:text-white"><span class="i-ph-whatsapp-logo mr-2"></span>WhatsApp {SITE.phoneDisplay}</a></li>
+        <li><a href={telUrl} class="hover:text-white"><span class="i-ph-phone mr-2"></span>Teléfono {SITE.phoneDisplay}</a></li>
+        <li><a href={mailUrl} class="hover:text-white"><span class="i-ph-envelope-simple mr-2"></span>{SITE.email}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-3 text-sm font-semibold uppercase tracking-widest text-white">Navegación</h2>
+      <ul class="space-y-2 text-sm">
+        <li><a href="/servicios/" class="hover:text-white">Servicios</a></li>
+        <li><a href="/nosotros/" class="hover:text-white">Nosotros</a></li>
+        <li><a href="/clientes/" class="hover:text-white">Clientes</a></li>
+        <li><a href="/contacto/" class="hover:text-white">Contacto</a></li>
+        <li><a href={SITE.linkedin} target="_blank" rel="noopener" class="hover:text-white"><span class="i-ph-linkedin-logo mr-2"></span>LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-brand-900 py-4 text-center text-xs text-brand-300">
+    © {new Date().getFullYear()} {SITE.legalName}
+  </div>
 </footer>

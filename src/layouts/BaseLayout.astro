@@ -34,7 +34,7 @@ const ogImage = new URL("/og-image.png", SITE.url).href;
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-slate-700 antialiased">
     <Header />
     <main><slot /></main>
     <Footer />

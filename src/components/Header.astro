@@ -1,17 +1,49 @@
 ---
 import { SITE, telUrl } from "../data/site";
 import Logo from "./Logo.astro";
+
+const links = [
+  { href: "/servicios/", label: "Servicios" },
+  { href: "/nosotros/", label: "Nosotros" },
+  { href: "/clientes/", label: "Clientes" },
+  { href: "/contacto/", label: "Contacto" },
+];
+const current = Astro.url.pathname;
 ---
-<header>
-  <a href="/">
-    <Logo />
-    <span>{SITE.name}</span>
-  </a>
-  <nav aria-label="Principal">
-    <a href="/servicios/">Servicios</a>
-    <a href="/nosotros/">Nosotros</a>
-    <a href="/clientes/">Clientes</a>
-    <a href="/contacto/">Contacto</a>
-  </nav>
-  <a href={telUrl}>Llamar</a>
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="container-page flex h-16 items-center gap-4">
+    <a href="/" class="flex items-center gap-2 font-serif text-base font-bold leading-tight text-brand-900 sm:text-lg">
+      <Logo class="size-10" />
+      <span>{SITE.name}</span>
+    </a>
+    <nav aria-label="Principal" class="ml-auto hidden items-center gap-6 md:flex">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class:list={[
+            "text-sm font-medium hover:text-brand-800",
+            current.startsWith(l.href) ? "text-brand-800" : "text-slate-600",
+          ]}
+          aria-current={current.startsWith(l.href) ? "page" : undefined}
+        >
+          {l.label}
+        </a>
+      ))}
+    </nav>
+    <a href={telUrl} class="btn-outline ml-auto px-3 py-2 text-sm md:ml-0">
+      <span class="i-ph-phone"></span>
+      <span>Llamar</span>
+    </a>
+    <details class="group relative md:hidden">
+      <summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 [&::-webkit-details-marker]:hidden" aria-label="Menú">
+        <span class="i-ph-list text-2xl group-open:hidden"></span>
+        <span class="i-ph-x hidden text-2xl group-open:inline-block"></span>
+      </summary>
+      <nav aria-label="Móvil" class="absolute right-0 top-12 w-56 rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
+        {links.map((l) => (
+          <a href={l.href} class="block rounded-md px-3 py-2 text-slate-700 hover:(bg-brand-50 text-brand-800)">{l.label}</a>
+        ))}
+      </nav>
+    </details>
+  </div>
 </header>

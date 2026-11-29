@@ -1,7 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { SITE } from "../data/site";
+import { SITE, whatsappUrl, telUrl } from "../data/site";
 ---
 <BaseLayout title="Inicio" description={SITE.description}>
-  <h1>{SITE.legalName}</h1>
+  <section class="section bg-slate-50">
+    <div class="container-page">
+      <p class="eyebrow">Seguridad y Salud en el Trabajo</p>
+      <h1 class="heading-1 mt-3">{SITE.legalName}</h1>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn-primary"><span class="i-ph-whatsapp-logo"></span>WhatsApp</a>
+        <a href={telUrl} class="btn-outline"><span class="i-ph-phone"></span>{SITE.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
