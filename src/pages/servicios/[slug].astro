@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths } from "astro";
+import ContactButtons from "../../components/ContactButtons.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { type Service, SERVICES, SERVICES_CLOSING, serviceUrl } from "../../data/services";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = (() =>
+  SERVICES.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const others = SERVICES.filter((s) => s.slug !== service.slug);
+---
+<BaseLayout title={service.name} description={service.summary} service={service.name}>
+  <section class="section">
+    <div class="container-page grid gap-12 lg:grid-cols-[1fr_18rem]">
+      <article>
+        <a href="/servicios/" class="inline-flex items-center gap-1 text-sm font-semibold text-brand-800">
+          <span class="i-ph-arrow-left"></span> Todos los servicios
+        </a>
+        <h1 class="heading-1 mt-4">{service.name}</h1>
+        <p class="mt-6 text-lg text-slate-600">{service.intro}</p>
+        <ul class="mt-6 space-y-3">
+          {service.items.map((item) => (
+            <li class="flex gap-3"><span class="i-ph-check-circle mt-0.5 shrink-0 text-xl text-brand-700"></span>{item}</li>
+          ))}
+        </ul>
+        <p class="mt-8 text-slate-600">{SERVICES_CLOSING}</p>
+        <ContactButtons service={service.name} class="mt-8" />
+      </article>
+      <aside>
+        <h2 class="text-sm font-semibold uppercase tracking-widest text-slate-500">Otros servicios</h2>
+        <ul class="mt-4 space-y-2">
+          {others.map((s) => (
+            <li><a href={serviceUrl(s)} class="text-slate-700 hover:text-brand-800">{s.name}</a></li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <CtaBand service={service.name} title={`¿Necesita ${service.name.toLowerCase()}?`} />
+</BaseLayout>

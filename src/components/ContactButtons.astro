@@ -1,0 +1,17 @@
+---
+import { SITE, telUrl, whatsappUrl } from "../data/site";
+
+interface Props {
+  service?: string;
+  class?: string;
+}
+const { service, class: className } = Astro.props;
+---
+<div class:list={["flex flex-wrap gap-3", className]}>
+  <a href={whatsappUrl(service)} target="_blank" rel="noopener" class="btn-primary">
+    <span class="i-ph-whatsapp-logo"></span>Escribir por WhatsApp
+  </a>
+  <a href={telUrl} class="btn-outline">
+    <span class="i-ph-phone"></span>Llamar al {SITE.phoneDisplay}
+  </a>
+</div>
