@@ -1,6 +1,7 @@
 ---
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import JsonLd from "../components/JsonLd.astro";
 import WhatsAppFloat from "../components/WhatsAppFloat.astro";
 import { SITE } from "../data/site";
 
@@ -33,6 +34,7 @@ const ogImage = new URL("/og-image.png", SITE.url).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    {Astro.url.pathname === "/" && <JsonLd />}
   </head>
   <body class="flex min-h-screen flex-col bg-white font-sans text-slate-700 antialiased">
     <Header />

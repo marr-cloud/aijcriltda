@@ -1,0 +1,21 @@
+---
+import { SITE } from "../data/site";
+import { SERVICES } from "../data/services";
+
+const data = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE.legalName,
+  alternateName: SITE.name,
+  description: SITE.description,
+  url: `${SITE.url}/`,
+  logo: `${SITE.url}/icon-512.png`,
+  image: `${SITE.url}/og-image.png`,
+  telephone: SITE.phoneE164,
+  email: SITE.email,
+  areaServed: "CO",
+  sameAs: [SITE.linkedin],
+  knowsAbout: SERVICES.map((s) => s.name),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(data)} />

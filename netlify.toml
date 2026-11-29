@@ -1,3 +1,55 @@
 [build]
   command = "pnpm build"
   publish = "dist"
+
+# URLs del sitio anterior (Nuxt) → rutas nuevas
+
+[[redirects]]
+  from = "/about"
+  to = "/nosotros/"
+  status = 301
+
+[[redirects]]
+  from = "/about/"
+  to = "/nosotros/"
+  status = 301
+
+[[redirects]]
+  from = "/services"
+  to = "/servicios/"
+  status = 301
+
+[[redirects]]
+  from = "/services/"
+  to = "/servicios/"
+  status = 301
+
+[[redirects]]
+  from = "/ourExperience"
+  to = "/clientes/"
+  status = 301
+
+[[redirects]]
+  from = "/ourExperience/"
+  to = "/clientes/"
+  status = 301
+
+[[redirects]]
+  from = "/ourexperience"
+  to = "/clientes/"
+  status = 301
+
+[[redirects]]
+  from = "/ourexperience/"
+  to = "/clientes/"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/contacto/"
+  status = 301
+
+[[redirects]]
+  from = "/contact/"
+  to = "/contacto/"
+  status = 301

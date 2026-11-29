@@ -1,3 +1,4 @@
-user-agent: *
+User-agent: *
 Allow: /
-Disallow: /contact
+
+Sitemap: https://aijcriltda.netlify.app/sitemap-index.xml
