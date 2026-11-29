@@ -7,7 +7,9 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "brand": "node scripts/brand.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@unocss/reset": "66.13.0"
@@ -21,7 +23,9 @@
     "@vueuse/core": "15.1.0",
     "@vueuse/nuxt": "15.1.0",
     "nuxt": "4.7.0",
-    "unocss": "66.13.0"
+    "sharp": "0.35.6",
+    "unocss": "66.13.0",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
