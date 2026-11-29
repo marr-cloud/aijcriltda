@@ -1,9 +1,6 @@
-# Nuxt dev/build outputs
-.output
-.nuxt
-.nitro
-.cache
+# Build
 dist
+.astro
 
 # Node dependencies
 node_modules
@@ -24,10 +21,6 @@ logs
 
 .vscode/*
 !.vscode/settings.json
-
-# Astro
-dist
-.astro
 
 # Brainstorming / planes locales
 .superpowers
