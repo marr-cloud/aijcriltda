@@ -1,0 +1,17 @@
+---
+import { SITE, telUrl } from "../data/site";
+import Logo from "./Logo.astro";
+---
+<header>
+  <a href="/">
+    <Logo />
+    <span>{SITE.name}</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="/servicios/">Servicios</a>
+    <a href="/nosotros/">Nosotros</a>
+    <a href="/clientes/">Clientes</a>
+    <a href="/contacto/">Contacto</a>
+  </nav>
+  <a href={telUrl}>Llamar</a>
+</header>

@@ -24,3 +24,10 @@ logs
 
 .vscode/*
 !.vscode/settings.json
+
+# Astro
+dist
+.astro
+
+# Brainstorming / planes locales
+.superpowers

@@ -1,0 +1,12 @@
+---
+import { SITE, mailUrl, telUrl, whatsappUrl } from "../data/site";
+---
+<footer>
+  <p>{SITE.legalName}</p>
+  <ul>
+    <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp {SITE.phoneDisplay}</a></li>
+    <li><a href={telUrl}>Teléfono {SITE.phoneDisplay}</a></li>
+    <li><a href={mailUrl}>{SITE.email}</a></li>
+    <li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+</footer>

@@ -1,0 +1,9 @@
+---
+import { whatsappUrl } from "../data/site";
+
+interface Props {
+  service?: string;
+}
+const { service } = Astro.props;
+---
+<a href={whatsappUrl(service)} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
