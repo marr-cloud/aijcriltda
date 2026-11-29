@@ -1,6 +1,7 @@
 {
   "name": "aijcriltda",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -9,17 +10,18 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@unocss/reset": "66.7.5"
+    "@unocss/reset": "66.13.0"
   },
   "devDependencies": {
-    "@nuxt/devtools": "3.4.1",
-    "@nuxt/image": "2.1.0",
-    "@nuxtjs/color-mode": "4.0.1",
-    "@types/node": "26.1.2",
-    "@unocss/nuxt": "66.7.0",
-    "@vueuse/core": "14.4.0",
-    "@vueuse/nuxt": "14.4.0",
-    "nuxt": "4.5.2"
+    "@nuxt/devtools": "4.2.2",
+    "@nuxt/image": "2.2.1",
+    "@nuxtjs/color-mode": "4.1.0",
+    "@types/node": "26.6.11",
+    "@unocss/nuxt": "66.13.0",
+    "@vueuse/core": "15.1.0",
+    "@vueuse/nuxt": "15.1.0",
+    "nuxt": "4.7.0",
+    "unocss": "66.13.0"
   },
   "packageManager": "pnpm@11.20.0"
 }
