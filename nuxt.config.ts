@@ -8,7 +8,6 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: [
     "@unocss/nuxt",
-    "@nuxt/devtools",
     "@nuxtjs/color-mode",
     "@vueuse/nuxt",
     "@nuxt/image",
