@@ -4,9 +4,9 @@
 
 **Goal:** Reemplazar el sitio Nuxt por un sitio estático en Astro, rediseñado (dirección A) y orientado a WhatsApp/llamada, con logo vectorial y kit de marca.
 
-**Architecture:** Astro estático (`output` por defecto, `build.format: 'directory'`, `trailingSlash: 'always'`). Datos de contacto, servicios y clientes en módulos TS bajo `src/data/`; las 6 páginas de servicio salen de una plantilla `[slug].astro`. Estilos con UnoCSS (`unocss/astro`). Kit de marca generado por script desde un SVG maestro. Tests con `node --test` (Node 26 ejecuta `.ts` sin compilar) sobre los módulos de datos y sobre el HTML de `dist/`.
+**Architecture:** Astro estático (`output` por defecto, `build.format: 'directory'`, `trailingSlash: 'always'`). Datos de contacto, servicios y clientes en módulos TS bajo `src/data/`; las 6 páginas de servicio salen de una plantilla `[slug].astro`. Estilos con UnoCSS (`unocss/astro`). Kit de marca generado por script desde un SVG maestro. Tests con Vitest sobre los módulos de datos y sobre el HTML de `dist/`.
 
-**Tech Stack:** Astro 7.4.x, @astrojs/sitemap 3.7.x, UnoCSS 66.13.0 (presetWind4, presetWebFonts local, presetIcons + @iconify-json/ph, transformers variant-group y directives), sharp (ya en el lock vía deps), Node 26, pnpm 12.23.0, Netlify.
+**Tech Stack:** Astro 7.4.x, @astrojs/sitemap 3.7.x, UnoCSS 66.13.0 (presetWind4, presetWebFonts local, presetIcons + @iconify-json/ph, transformers variant-group y directives), sharp, Vitest 5.1.x, Node 26, pnpm 12.23.0, Netlify.
 
 **Spec:** docs/superpowers/specs/2026-11-29-astro-redesign-design.md
 
@@ -54,10 +54,10 @@
 
 **Interfaces:**
 - Consumes: `brand/logo.svg`.
-- Produces: archivos de `public/` anteriores (los usa `BaseLayout` en Task 3). Script: `pnpm brand` → `node scripts/brand.ts`.
+- Produces: archivos de `public/` anteriores (los usa `BaseLayout` en Task 3). Script: `pnpm brand` → `node scripts/brand.ts` (Node 26 ejecuta TS).
 
 - [ ] Test `tests/brand.test.ts`: para cada archivo generado, existe y `sharp(file).metadata()` da el tamaño esperado (og 1200×630, apple 180, icons 192/512, png 512/256/128/64); `favicon.ico` empieza con bytes `00 00 01 00` y declara 3 imágenes (16/32/48).
-- [ ] Run `node --test tests/brand.test.ts` → FAIL (no existen).
+- [ ] Run `pnpm vitest run tests/brand.test.ts` → FAIL (no existen).
 - [ ] `scripts/brand.ts`: sharp rasteriza el SVG; ICO = contenedor con PNGs embebidos (cabecera ICONDIR + 3 ICONDIRENTRY, sin dependencia extra); og-image = fondo `#f8fafc`, logo a la izquierda, "Asesorías Integrales" + "Seguridad y Salud en el Trabajo" en verde oscuro (texto como SVG compuesto). Si el logo no se lee a 16/32 px, generar el favicon desde una variante simplificada `brand/logo-mark.svg` (sin continentes finos).
 - [ ] Run test → PASS. `brand/README.md`: hex de colores, tipografías, cómo regenerar.
 - [ ] Borrar `public/favicon.png` viejo. Commit `feat(brand): kit de marca generado desde el SVG`.
@@ -67,7 +67,7 @@
 **Files:**
 - Delete: `app/`, `nuxt.config.ts`, `tsconfig.json` (se recrea), deps de Nuxt/VueUse/color-mode/image/devtools, `overrides` que ya no apliquen (re-evaluar con `pnpm audit`).
 - Create: `astro.config.ts`, `tsconfig.json` (extiende `astro/tsconfigs/strict`), `uno.config.ts` (reescrito), `netlify.toml`, `src/data/site.ts`, `src/data/services.ts`, `src/data/clients.ts`, `src/layouts/BaseLayout.astro`, `src/components/{Header,Footer,WhatsAppFloat,Logo}.astro`, `src/pages/index.astro` (placeholder mínimo), `tests/site.test.ts`, `tests/dist.test.ts`
-- Modify: `package.json` scripts: `dev: astro dev`, `build: astro build`, `preview: astro preview`, `brand`, `test: node --test tests/`
+- Modify: `package.json` scripts: `dev: astro dev`, `build: astro build`, `preview: astro preview`, `brand`, `test: vitest run` (+ `vitest.config.ts` mínimo con `include: ["tests/**/*.test.ts"]`; los tests de `dist/` fallan con mensaje claro "ejecuta pnpm build primero" si falta `dist/`)
 
 **Interfaces:**
 - Produces:
