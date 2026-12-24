@@ -2,3 +2,7 @@ allowBuilds:
   esbuild: true
   sharp: true
 
+overrides:
+  # svgo 4.1.0 (de astro) aún pide versiones con alertas; quitar cuando svgo suba a css-select 7 y css-what 8.
+  'svgo>css-select': ^7.0.0
+  'svgo>css-what': ^8.1.0
